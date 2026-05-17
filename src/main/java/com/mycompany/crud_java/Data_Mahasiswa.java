@@ -19,8 +19,10 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
     
     model.addColumn("NIM");
     model.addColumn("Nama");
-    model.addColumn("Alamat");
     model.addColumn("Jurusan");
+    model.addColumn("Prodi");
+    model.addColumn("Bidang");
+    model.addColumn("Alamat");
     model.addColumn("No HP");
     
     try {
@@ -30,11 +32,13 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
         
         while(rs.next()) {
             model.addRow(new Object[]{
-                rs.getString(1),
-                rs.getString(2),
-                rs.getString(3),
-                rs.getString(4),
-                rs.getString(5)
+                rs.getString("NIM"),
+                rs.getString("Nama"),
+                rs.getString("Jurusan"),
+                rs.getString("Prodi"),
+                rs.getString("Bidang"),
+                rs.getString("Alamat"),
+                rs.getString("No_Telpon")
             });
         }
         
@@ -47,7 +51,9 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
     private void kosong() {
     fieldNama.setText(null);
     fieldNIM.setText(null);
-    boxJurusan.setSelectedIndex(1);
+    cmbJurusan.setSelectedIndex(0);
+    cmbProdi.setSelectedIndex(0);
+    fieldBidang.setText(null);
     fieldAlamat.setText(null);
     fieldTelpon.setText(null);
 }
@@ -92,7 +98,12 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
         buttonEdit = new javax.swing.JButton();
         buttonHapus = new javax.swing.JButton();
         buttonClear = new javax.swing.JButton();
-        boxJurusan = new javax.swing.JComboBox<>();
+        cmbJurusan = new javax.swing.JComboBox<>();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        cmbProdi = new javax.swing.JComboBox<>();
+        jLabel8 = new javax.swing.JLabel();
+        fieldBidang = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -112,6 +123,14 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel5.setText("No Telpon");
+
+        fieldNama.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+
+        fieldNIM.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+
+        fieldAlamat.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+
+        fieldTelpon.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         tabelMahasiswa.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -143,7 +162,24 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
         buttonClear.setText("Clear");
         buttonClear.addActionListener(this::buttonClearActionPerformed);
 
-        boxJurusan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pilih Jurusan", "Teknik Informatika", "Teknik Multimedia Digital", "Teknik Jaringan Komputer", " " }));
+        cmbJurusan.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        cmbJurusan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pilih Jurusan", "Tenkik Informatika dan Komputer", "Teknik Mesin\t", "Teknik Sipil" }));
+        cmbJurusan.addActionListener(this::cmbJurusanActionPerformed);
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel6.setText("Data Mahasiswa");
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel7.setText("Prodi");
+
+        cmbProdi.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        cmbProdi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pilih Prodi", "Teknik Informatika", "Teknik Multimedia Digital", "Teknik Komputer dan Jaringan", "Konstruksi Gedung", "Konstruksi Jalan dan Jembatan", "Perancangan Jalan dan Jembatan", "Teknik Mesin", "Konversi Energi", "Teknik Alat Berat" }));
+        cmbProdi.addActionListener(this::cmbProdiActionPerformed);
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel8.setText("Bidang");
+
+        fieldBidang.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -157,28 +193,49 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(27, 27, 27)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(41, 41, 41)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbJurusan, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel2)
-                                    .addComponent(jLabel1)
-                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(fieldNama, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(fieldNIM, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(buttonTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(buttonEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(309, 309, 309)
+                        .addComponent(jLabel6))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(41, 41, 41)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(boxJurusan, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(fieldNama, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(fieldNIM, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(fieldAlamat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(fieldTelpon, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(buttonTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(buttonEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(buttonHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(buttonClear, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                            .addComponent(jLabel5))))
+                                    .addComponent(fieldAlamat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(fieldTelpon, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(buttonHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(buttonClear, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jLabel5)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(41, 41, 41)
+                                .addComponent(fieldBidang, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(41, 41, 41)
+                                .addComponent(cmbProdi, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(122, 122, 122)))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(428, Short.MAX_VALUE))
@@ -186,41 +243,51 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(90, 90, 90)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(fieldNama, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(buttonTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(29, 29, 29)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(fieldNIM, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(buttonEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(boxJurusan, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(53, 53, 53)
-                        .addComponent(jLabel4))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(31, 31, 31)
+                        .addComponent(jLabel6)
+                        .addGap(44, 44, 44)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(fieldAlamat, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(buttonHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(29, 29, 29)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(fieldTelpon, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5)
-                    .addComponent(buttonClear, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(panel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(33, 33, 33))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 606, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(88, Short.MAX_VALUE))
+                            .addComponent(jLabel1)
+                            .addComponent(fieldNama, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(buttonTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(29, 29, 29)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(fieldNIM, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(buttonEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(30, 30, 30)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(cmbJurusan, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel7)
+                            .addComponent(cmbProdi, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(45, 45, 45)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel8)
+                            .addComponent(fieldBidang, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(50, 50, 50)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(22, 22, 22)
+                                .addComponent(jLabel4))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(fieldAlamat, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(buttonHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(29, 29, 29)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(fieldTelpon, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5)
+                            .addComponent(buttonClear, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(panel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(33, 33, 33))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 606, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(88, Short.MAX_VALUE))))
         );
 
         pack();
@@ -228,11 +295,13 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
 
     private void buttonTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonTambahActionPerformed
             try {
-        String sql = "INSERT INTO table_mahasiswa VALUES ('"
-                + fieldNama.getText() + "','"
+        String sql = "INSERT INTO tabel_mahasiswa VALUES ('"
                 + fieldNIM.getText() + "','"
-                + fieldAlamat.getText() + "','"
-                + boxJurusan.getSelectedItem().toString() + "','"
+                + fieldNama.getText() + "','"
+                + cmbJurusan.getSelectedItem().toString() + "','"
+                + cmbProdi.getSelectedItem().toString() + "','"
+                 + fieldAlamat.getText() + "','"
+                + fieldBidang.getText() + "','"
                 + fieldTelpon.getText() + "')";
         
         PreparedStatement pst = conn.prepareStatement(sql);
@@ -255,22 +324,28 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
     String nama = tabelMahasiswa.getValueAt(baris, 1).toString();
     fieldNama.setText(nama);
 
-    String alamat = tabelMahasiswa.getValueAt(baris, 2).toString();
+    String jurusan = tabelMahasiswa.getValueAt(baris, 2).toString();
+    cmbJurusan.setSelectedItem(jurusan);
+
+    String prodi = tabelMahasiswa.getValueAt(baris, 3).toString();
+    cmbProdi.setSelectedItem(prodi);
+
+    String bidang = tabelMahasiswa.getValueAt(baris, 4).toString();
+    fieldBidang.setText(bidang);
+    
+    String alamat = tabelMahasiswa.getValueAt(baris, 5).toString();
     fieldAlamat.setText(alamat);
-
-    String jurusan = tabelMahasiswa.getValueAt(baris, 3).toString();
-    boxJurusan.setSelectedItem(jurusan);
-
-    String nohp = tabelMahasiswa.getValueAt(baris, 4).toString();
+    
+    String nohp = tabelMahasiswa.getValueAt(baris, 6).toString();
     fieldTelpon.setText(nohp);
     }//GEN-LAST:event_tabelMahasiswaMouseClicked
 
     private void buttonEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonEditActionPerformed
         try {
-        String sql = "UPDATE table_mahasiswa SET "
+        String sql = "UPDATE tabel_mahasiswa SET "
                 + "Nama='" + fieldNama.getText() + "',"
                 + "Alamat='" + fieldAlamat.getText() + "',"
-                + "Jurusan='" + boxJurusan.getSelectedItem().toString() + "',"
+                + "Jurusan='" + cmbJurusan.getSelectedItem().toString() + "',"
                 + "No_Telpon='" + fieldTelpon.getText() + "' "
                 + "WHERE NIM='" + fieldNIM.getText() + "'";
         
@@ -287,7 +362,7 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
 
     private void buttonHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonHapusActionPerformed
     try {
-        String sql = "DELETE FROM table_mahasiswa WHERE NIM='"
+        String sql = "DELETE FROM tabel_mahasiswa WHERE NIM='"
                 + fieldNIM.getText() + "'";
         
         PreparedStatement pst = conn.prepareStatement(sql);
@@ -304,6 +379,14 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
     private void buttonClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonClearActionPerformed
     kosong();
     }//GEN-LAST:event_buttonClearActionPerformed
+
+    private void cmbJurusanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbJurusanActionPerformed
+
+    }//GEN-LAST:event_cmbJurusanActionPerformed
+
+    private void cmbProdiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbProdiActionPerformed
+
+    }//GEN-LAST:event_cmbProdiActionPerformed
 
     /**
      * @param args the command line arguments
@@ -327,16 +410,18 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Data_Mahasiswa().setVisible(true));
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> boxJurusan;
     private javax.swing.JButton buttonClear;
     private javax.swing.JButton buttonEdit;
     private javax.swing.JButton buttonHapus;
     private javax.swing.JButton buttonTambah;
+    private javax.swing.JComboBox<String> cmbJurusan;
+    private javax.swing.JComboBox<String> cmbProdi;
     private javax.swing.JTextField fieldAlamat;
+    private javax.swing.JTextField fieldBidang;
     private javax.swing.JTextField fieldNIM;
     private javax.swing.JTextField fieldNama;
     private javax.swing.JTextField fieldTelpon;
@@ -345,6 +430,9 @@ public class Data_Mahasiswa extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
     private java.awt.Panel panel1;
     private javax.swing.JTable tabelMahasiswa;
