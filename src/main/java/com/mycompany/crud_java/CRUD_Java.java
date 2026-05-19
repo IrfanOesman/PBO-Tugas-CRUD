@@ -11,6 +11,6 @@ package com.mycompany.crud_java;
 public class CRUD_Java {
 
     public static void main(String[] args) {
-        new Data_Mahasiswa().setVisible(true);
+        new Login().setVisible(true);
     }
 }

@@ -4,6 +4,8 @@
  */
 package com.mycompany.crud_java;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Irfan Oesman Asa
@@ -28,21 +30,142 @@ public class MenuUtama extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        bCetak = new javax.swing.JButton();
+        bKeluar = new javax.swing.JButton();
+        bDataMahasiswa = new javax.swing.JButton();
+        bCetakStruk = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        bCetak.setText("Cetak Database");
+        bCetak.addActionListener(this::bCetakActionPerformed);
+
+        bKeluar.setText("keluar");
+        bKeluar.addActionListener(this::bKeluarActionPerformed);
+
+        bDataMahasiswa.setText("Data Mahasiswa");
+        bDataMahasiswa.addActionListener(this::bDataMahasiswaActionPerformed);
+
+        bCetakStruk.setText("CetakStruk");
+        bCetakStruk.addActionListener(this::bCetakStrukActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(45, Short.MAX_VALUE)
+                .addComponent(bDataMahasiswa)
+                .addGap(51, 51, 51)
+                .addComponent(bCetak)
+                .addGap(75, 75, 75))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(68, 68, 68)
+                .addComponent(bCetakStruk)
+                .addGap(80, 80, 80)
+                .addComponent(bKeluar)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(125, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(bKeluar)
+                    .addComponent(bCetakStruk))
+                .addGap(38, 38, 38)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(bCetak)
+                    .addComponent(bDataMahasiswa))
+                .addGap(91, 91, 91))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void bKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bKeluarActionPerformed
+     int selectedOption = JOptionPane.showConfirmDialog(null, 
+            "Apakah Anda yakin akan keluar?", "Tutup Aplikasi", JOptionPane.YES_NO_OPTION);
+            
+    if (selectedOption == JOptionPane.YES_OPTION) {
+        new Login().setVisible(true);
+        dispose();
+    }
+    }//GEN-LAST:event_bKeluarActionPerformed
+
+    private void bCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bCetakActionPerformed
+
+    com.mycompany.crud_java.Koneksi kon = new com.mycompany.crud_java.Koneksi();
+    java.sql.Connection conn = kon.connect();
+    
+
+    String namaFile = "Laporan Mahasiswa.pdf";
+    com.lowagie.text.Document document = new com.lowagie.text.Document(com.lowagie.text.PageSize.A4);
+    
+    try {
+
+        com.lowagie.text.pdf.PdfWriter.getInstance(document, new java.io.FileOutputStream(namaFile));
+        document.open();
+        
+
+        com.lowagie.text.Font fontJudul = com.lowagie.text.FontFactory.getFont(com.lowagie.text.FontFactory.HELVETICA_BOLD, 16);
+        com.lowagie.text.Paragraph judul = new com.lowagie.text.Paragraph("LAPORAN DATA MAHASISWA", fontJudul);
+        judul.setAlignment(com.lowagie.text.Element.ALIGN_CENTER);
+        document.add(judul);
+        
+
+        document.add(new com.lowagie.text.Paragraph(" "));
+        
+
+        com.lowagie.text.Table table = new com.lowagie.text.Table(4);
+        table.setWidth(100);
+        
+   
+        String[] headers = {"NIM", "Nama", "Jurusan", "Alamat"};
+        for (String h : headers) {
+            com.lowagie.text.Cell cell = new com.lowagie.text.Cell(new com.lowagie.text.Phrase(h));
+            cell.setHorizontalAlignment(com.lowagie.text.Element.ALIGN_CENTER);
+            cell.setBackgroundColor(java.awt.Color.LIGHT_GRAY);
+            table.addCell(cell);
+        }
+        
+  
+        String sql = "SELECT * FROM tabel_mahasiswa"; 
+        java.sql.Statement stat = conn.createStatement();
+        java.sql.ResultSet rs = stat.executeQuery(sql);
+        
+    
+        while (rs.next()) {
+          
+            table.addCell(rs.getString("NIM"));    
+            table.addCell(rs.getString("Nama"));    
+            table.addCell(rs.getString("Jurusan")); 
+            table.addCell(rs.getString("Alamat")); 
+        }
+        
+        document.add(table);
+        JOptionPane.showMessageDialog(this, "Laporan sukses dicetak ke " + namaFile);
+        java.awt.Desktop.getDesktop().open(new java.io.File(namaFile));
+    } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Gagal mencetak laporan: " + e.getMessage());
+    } finally {
+
+        if (document.isOpen()) {
+            document.close();
+        }
+    }
+    }//GEN-LAST:event_bCetakActionPerformed
+
+    private void bDataMahasiswaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bDataMahasiswaActionPerformed
+    new Data_Mahasiswa().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_bDataMahasiswaActionPerformed
+
+    private void bCetakStrukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bCetakStrukActionPerformed
+     new CetakStruk().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_bCetakStrukActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +193,9 @@ public class MenuUtama extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton bCetak;
+    private javax.swing.JButton bCetakStruk;
+    private javax.swing.JButton bDataMahasiswa;
+    private javax.swing.JButton bKeluar;
     // End of variables declaration//GEN-END:variables
 }

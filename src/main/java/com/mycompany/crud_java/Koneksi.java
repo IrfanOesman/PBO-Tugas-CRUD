@@ -11,25 +11,27 @@ import java.sql.SQLException;
  * @author Irfan Oesman Asa
  */
 public class Koneksi {
+    private Connection koneksi;
     
-    
-    private static Connection koneksi;
-    
-    public static Connection configDB() {
-    try {
+    public Connection connect() {
+        // 1. Load Driver MySQL
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver"); // Menyesuaikan ke driver mysql-connector-j terbaru
+            System.out.println("Berhasil Load Driver");
+        } catch (ClassNotFoundException ex) {
+            System.out.println("Gagal Load Driver: " + ex);
+        }
+        
+        // 2. Koneksi ke Database 'mahasiswa'
         String url = "jdbc:mysql://localhost:3306/mahasiswa";
-        String user = "root";
-        String pass = "";
-
-        DriverManager.registerDriver(new com.mysql.cj.jdbc.Driver());
-
-        koneksi = DriverManager.getConnection(url, user, pass);
-
-    } catch (SQLException e) {
-        System.out.println("Koneksi Gagal : " + e.getMessage());
+        try {
+            koneksi = DriverManager.getConnection(url, "root", "");
+            System.out.println("Berhasil Koneksi Database");
+        } catch (SQLException ex) {
+            System.out.println("Gagal Koneksi Database: " + ex);
+        }
+        
+        return koneksi;
     }
-
-    return koneksi;
-    }   
 }
 

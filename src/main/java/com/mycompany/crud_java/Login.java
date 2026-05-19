@@ -18,7 +18,7 @@ import javax.swing.JOptionPane;
 public class Login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
-    private final Connection conn = new Koneksi().configDB();
+    private final Connection conn = new Koneksi().connect();
     /**
      * Creates new form Login
      */
@@ -145,6 +145,7 @@ public class Login extends javax.swing.JFrame {
 
     private void buttonMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonMasukActionPerformed
         masuk();
+        
     }//GEN-LAST:event_buttonMasukActionPerformed
 
     /**
